@@ -119,6 +119,8 @@ services:
       - datanode
     env_file:
       - ./hadoop-hive.env
+    volumes:
+      - historyserver:/hadoop/yarn/timeline
     ports:
       - "8188:8188"
 
@@ -181,12 +183,17 @@ services:
     image: vengleab/big-data-hadoop-hive-learning-cluster:hive-metastore-postgresql
     ports:
       - "5432:5432"
+    volumes:
+      # Postgres 18+ keeps PGDATA at /var/lib/postgresql/18/docker, so mount the parent dir
+      - metastore-postgresql:/var/lib/postgresql
     environment:
       POSTGRES_HOST_AUTH_METHOD: trust
 
 volumes:
   namenode:
   datanode:
+  historyserver:
+  metastore-postgresql:
   portainer_data:
 
 # solve java.net.URISyntaxException Illegal character in hostname at index 49: thrift://docker-hive-hive-metastore-1.docker-hive_default:9083
