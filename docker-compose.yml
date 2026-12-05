@@ -1,5 +1,5 @@
 version: "3.5"
-# name: big-data-hadoop-hive-learning-cluster
+name: big-data-hadoop-hive-learning-cluster
 
 services:
   portainer:
@@ -13,7 +13,6 @@ services:
       io.docksal.virtual-host: "portainer.*"
       io.docksal.virtual-port: "9000"
     command: -H unix:///var/run/docker.sock
-    restart: unless-stopped
 
   hue:
     image: gethue/hue
@@ -101,6 +100,8 @@ services:
   datanode:
     build: ./hadoop-cluster/datanode
     image: vengleab/big-data-hadoop-hive-learning-cluster:hadoop-datanode
+    # WebHDFS redirects the browser to the datanode's hostname; default is a random container id
+    hostname: datanode
     volumes:
       - datanode:/hadoop/dfs/data
     env_file:
@@ -143,7 +144,6 @@ services:
     # RM persists its state to HDFS (/rmstate) on boot and exits if no datanode is registered yet
     environment:
       SERVICE_PRECONDITION: "namenode:9000 namenode:9870 datanode:9864"
-    restart: on-failure
     ports:
       - "8088:8088"
   hive-server:
