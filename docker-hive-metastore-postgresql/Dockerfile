@@ -1,4 +1,6 @@
-FROM postgres
+# Pinned to 17: Hive 4.0.x schema scripts run "SET standard_conforming_strings = off",
+# which newer Postgres majors (18+) reject ("non-standard string literals are not supported").
+FROM postgres:17
 
 MAINTAINER "Ivan Ermilov <ivan.s.ermilov@gmail.com>"
 
