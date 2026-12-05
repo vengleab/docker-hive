@@ -184,8 +184,8 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      # Postgres 18+ keeps PGDATA at /var/lib/postgresql/18/docker, so mount the parent dir
-      - metastore-postgresql:/var/lib/postgresql
+      # Postgres 17 (pinned in the Dockerfile) keeps PGDATA at /var/lib/postgresql/data
+      - metastore-postgresql:/var/lib/postgresql/data
     environment:
       POSTGRES_HOST_AUTH_METHOD: trust
 
